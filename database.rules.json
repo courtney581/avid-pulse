@@ -3,9 +3,9 @@
     "pulse": {
       "$date": {
         "$check": {
-          ".read": "$date.length == 10 && $date.matches(/^[0-9-]+$/) && $check.matches(/^(s[1-9]|test)-(confidence|energy|why)(-[a-z]+)?$/)",
+          ".read": "$date.length == 10 && $date.matches(/^[0-9-]+$/) && $check.matches(/^(s[1-9]|test)-(confidence|energy|why|pick)(-[a-z]+)?$/)",
           "$voter": {
-            ".write": "newData.exists() && $date.length == 10 && $date.matches(/^[0-9-]+$/) && $check.matches(/^(s[1-9]|test)-(confidence|energy|why)(-[a-z]+)?$/) && $voter.length >= 8 && $voter.length <= 40 && $voter.matches(/^[a-z0-9]+$/)",
+            ".write": "newData.exists() && $date.length == 10 && $date.matches(/^[0-9-]+$/) && $check.matches(/^(s[1-9]|test)-(confidence|energy|why|pick)(-[a-z]+)?$/) && $voter.length >= 8 && $voter.length <= 40 && $voter.matches(/^[a-z0-9]+$/)",
             ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5"
           }
         }

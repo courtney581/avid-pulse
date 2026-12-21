@@ -53,18 +53,24 @@ const KINDS = {
   why: {
     q: 'What brought you here today?',
     opts: [['💼','Need SQL for my internship'],['🧭','I want to be a PM and I need SQL'],['🔍','General curiosity'],['📈','Want data skills on my CV']]
+  },
+  pick: {
+    q: 'Pick the answer you think is right on the slide.',
+    opts: [['A','Option A'],['B','Option B'],['C','Option C'],['D','Option D']]
   }
 };
 // Options are listed best-first; stored values run from the number of options down to 1.
 // A check can ask its own question in place of its kind's default.
 const QUESTIONS = {
   's1-confidence': 'How confident are you with SELECT statements?',
-  's1-confidence-agg': 'How confident are you with aggregate functions?'
+  's1-confidence-agg': 'How confident are you with aggregate functions?',
+  's2-confidence-start': 'How confident are you that you could check a number an AI gives you?',
+  's2-confidence-end': 'How confident are you that you could check a number an AI gives you?'
 };
 
 const params = new URLSearchParams(location.search);
 const check = params.get('c') || '';
-const m = /^(?:s[1-9]|test)-(confidence|energy|why)(?:-[a-z]+)?$/.exec(check);
+const m = /^(?:s[1-9]|test)-(confidence|energy|why|pick)(?:-[a-z]+)?$/.exec(check);
 const qEl = document.getElementById('q'), optsEl = document.getElementById('opts'), msg = document.getElementById('msg');
 
 function today() {
