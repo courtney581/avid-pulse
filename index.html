@@ -57,6 +57,10 @@ const KINDS = {
   pick: {
     q: 'Pick the answer you think is right on the slide.',
     opts: [['A','Option A'],['B','Option B'],['C','Option C'],['D','Option D']]
+  },
+  setup: {
+    q: 'Are you set up?',
+    opts: [['✅','Ready. My files are listed and the page opened'],['🔧','Nearly. One thing isn’t right'],['🖐','Stuck, or no paid plan']]
   }
 };
 // Options are listed best-first; stored values run from the number of options down to 1.
@@ -65,12 +69,27 @@ const QUESTIONS = {
   's1-confidence': 'How confident are you with SELECT statements?',
   's1-confidence-agg': 'How confident are you with aggregate functions?',
   's2-confidence-start': 'How confident are you that you could check a number an AI gives you?',
-  's2-confidence-end': 'How confident are you that you could check a number an AI gives you?'
+  's2-confidence-end': 'How confident are you that you could check a number an AI gives you?',
+  'a1-why': 'What did you last use AI for?',
+  'a1-confidence-start': 'How confident are you that you’d catch an AI’s mistake before your manager does?',
+  'a1-confidence-end': 'How confident are you that you’d catch an AI’s mistake before your manager does?',
+  'a1-pick-bank': 'Pick your answer from the slide. There’s no right one.',
+  'a2-why': 'Where are you in your job search?',
+  'a2-confidence-start': 'How confident are you that you could defend every line of a CV that AI helped you write?',
+  'a2-confidence-end': 'How confident are you that you could defend every line of a CV that AI helped you write?',
+  'b1-confidence-start': 'How confident are you that you could get an AI agent to build something useful, and know whether it works?',
+  'b1-confidence-end': 'How confident are you that you could get an AI agent to build something useful, and know whether it works?'
+};
+// A check can also have its own options in place of its kind's.
+const OPTIONS = {
+  'a1-why': [['✍️','Writing and email'],['📄','Summarising a reading or document'],['🔎','Research or case prep'],['💻','Coding'],['🤷','Other, or hardly ever']],
+  'a2-why': [['🌱','Not started'],['📨','Applying now'],['🎤','Interviewing'],['🤝','Have an offer, looking ahead'],['🤷','Other']],
+  'a1-pick-bank': [['A','Option A'],['B','Option B'],['C','Option C']]
 };
 
 const params = new URLSearchParams(location.search);
 const check = params.get('c') || '';
-const m = /^(?:s[1-9]|test)-(confidence|energy|why|pick)(?:-[a-z]+)?$/.exec(check);
+const m = /^(?:[sab][1-9]|test)-(confidence|energy|why|pick|setup)(?:-[a-z]+)?$/.exec(check);
 const qEl = document.getElementById('q'), optsEl = document.getElementById('opts'), msg = document.getElementById('msg');
 
 function today() {
@@ -95,12 +114,13 @@ if (!m) {
   qEl.textContent = 'Scan the QR code on the slide to answer.';
 } else {
   const kind = KINDS[m[1]];
+  const opts = OPTIONS[check] || kind.opts;
   const key = 'pulse-' + today() + '-' + check;
   let chosen = null;
   try { chosen = sessionStorage.getItem(key); } catch (e) {}
   qEl.textContent = QUESTIONS[check] || kind.q;
-  kind.opts.forEach(([emoji, label], i) => {
-    const value = kind.opts.length - i;
+  opts.forEach(([emoji, label], i) => {
+    const value = opts.length - i;
     const b = document.createElement('button');
     b.type = 'button';
     b.dataset.v = value;
